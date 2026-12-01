@@ -1,0 +1,101 @@
+[
+  {
+    "campaign_metadata": {
+      "brand_name": "라로에 (LAROE)",
+      "product_category": "섬유유연제",
+      "platform": "인스타",
+      "campaign_type": "피드"
+    },
+    "product_assets": {
+      "url_thumbnail": "fabric_softener.png",
+      "url_detail": "fabric_softener-new-detail.jpg",
+      "url_buy": "https://www.coupang.com/vp/products/9443612211"
+    },
+    "provision_details": {
+      "item_name": "라로에 프리미엄 섬유유연제 블랑향, 1L, 2개",
+      "quantity": "제공 수량 10개",
+      "estimated_value": "16,900원"
+    },
+    "campaign_mission": {
+      "special_instructions": "피드 등록, 해시태크, 사람태그, text 30자 이상, img 5장 이상",
+      "visual_requirements": [
+        "제품의 외관 디자인이 잘 보이는 고화질 사진 5장 이상",
+        "실제 사용 장면 필수"
+      ],
+      "content_narrative": [
+        "'블랑향'의 향기 위주로 작성해주세요 !",
+        "냄새를 덮지 않고 비워낸 자리에 채우는 프리미엄 블랑향. 라로에 섬유유연제는 옥수수 전분 유래 성분으로 냄새 분자를 포집하고, 피부 저자극 성분을 사용하여 섬유와 피부 모두를 보호합니다.",
+        "'블랑향'에 대한 개인적 감상 포함 필수. 프리미엄 성분, 옷감 보호, 오래 지속되는 향기 등 장점 소구."
+      ]
+    },
+    "keyword_strategy": {
+      "essential_keywords": [
+        "라로에",
+        "라로에섬유유연제",
+        "섬유유연제추천",
+        "향오래가는섬유유연제",
+        "블랑향",
+        "아기 섬유유연제"
+      ],
+      "optional_keywords": [
+        "@laroe_official"
+      ]
+    },
+    "additional_notes": [
+      "작성된 리뷰는 브랜드 마케팅 용도로 2차 활용될 수 있음",
+      "공정거래위원회 가이드라인에 따른 광고 표기 문구 삽입 필수",
+      "리뷰 유지 기간 (최소 6개월) 준수"
+    ]
+  },
+  {
+    "campaign_metadata": {
+      "brand_name": "라로에 (LAROE)",
+      "product_category": "섬유유연제",
+      "platform": "인스타",
+      "campaign_type": "릴스"
+    },
+    "product_assets": {
+      "url_thumbnail": "fabric_softener-new.jpeg",
+      "url_detail": "fabric_softener-new-detail.jpg",
+      "url_buy": "https://www.coupang.com/vp/products/9443612211"
+    },
+    "provision_details": {
+      "item_name": "라로에 프리미엄 섬유유연제 블랑향, 1L, 2개",
+      "quantity": "제공 수량 10개",
+      "estimated_value": "16,900원"
+    },
+    "campaign_mission": {
+      "special_instructions": "릴스 등록, 해시태그, 사람태그, text 30자 이상",
+      "visual_requirements": [
+        "릴스로 콘텐츠 제작 후 업로드가 가능하신 분들만 신청해주세요.",
+        "센스있는 릴스를 업로드 해주세요. (사진 짜깁기 금지)",
+        "최소 30초 이상의 영상 콘텐츠를 제작해 주셔야 합니다.",
+        "세탁 전/후 영상 꼭 넣어 주세요!"
+      ],
+      "content_narrative": [
+        "프리미어 블랑향 향기에 대해 표현해 주시길 바랍니다.",
+        "피부에 예민하신 분들, 민감하신 분들도 쓰기 적합한 세제라는 것을 표현해 주세요.",
+        "구매 방법을 안내해주세요. 예시) 쿠팡/네이버에 `라로에`를 검색해서 구매할 수 있어요 등",
+        "'블랑향'에 대한 개인적 감상 포함 필수. 프리미엄 성분, 옷감 보호, 오래 지속되는 향기 등 장점 소구."
+      ]
+    },
+    "keyword_strategy": {
+      "essential_keywords": [
+        "라로에",
+        "라로에섬유유연제",
+        "섬유유연제추천",
+        "향오래가는섬유유연제",
+        "블랑향",
+        "아기 섬유유연제"
+      ],
+      "optional_keywords": [
+        "@laroe_official"
+      ]
+    },
+    "additional_notes": [
+      "작성된 리뷰는 브랜드 마케팅 용도로 2차 활용될 수 있음",
+      "공정거래위원회 가이드라인에 따른 광고 표기 문구 삽입 필수",
+      "리뷰 유지 기간 (최소 6개월) 준수"
+    ]
+  }
+]
