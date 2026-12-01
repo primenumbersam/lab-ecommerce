@@ -6,15 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>라로에 - 캠페인 제안서 갤러리 (갱신일: 2026-12-01)</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 
         :root {
             --primary: #0F172A;
+            --text-heading: #1E293B;
+            --text-main: #334155;
+            --text-light: #64748B;
             --accent: #3B82F6;
             --bg: #F8FAFC;
             --card-bg: #FFFFFF;
+            --border: #E2E8F0;
             --radius: 24px;
-            --transition: cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+            --inner-radius: 16px;
+            --transition: cubic-bezier(0.16, 1, 0.3, 1) 0.45s;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
@@ -22,130 +31,110 @@
             margin: 0;
             padding: 0;
             background-color: var(--bg);
-            color: var(--primary);
+            color: var(--text-main);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
             background-size: 40px 40px;
-            opacity: 0.5;
+            opacity: 0.45;
             z-index: -1;
         }
 
-        header {
-            background-color: var(--bg);
-            color: var(--primary);
-            padding: 30px 10px 30px 10px;
+        .container {
+            max-width: 1100px;
+            margin: 0 auto 80px auto;
+            padding: 0 32px;
+        }
+
+        /* Gallery Header */
+        .gallery-header {
+            padding: 40px 16px 28px 16px;
             text-align: center;
         }
 
-        header h1 {
+        .gallery-header h1 {
             margin: 0;
-            font-size: 22px;
+            font-size: 28px;
             font-weight: 800;
-            letter-spacing: -2px;
+            letter-spacing: -1px;
             background: linear-gradient(135deg, #1E293B 0%, #3B82F6 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        header p {
-            opacity: 0.6;
-            font-size: 20px;
-            margin-top: 15px;
+        .gallery-header p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin: 8px 0 0 0;
             font-weight: 400;
         }
 
-        .container {
-            max-width: 1300px;
-            margin: 0 auto 100px auto;
-            padding: 0 40px;
+        .sheet-link {
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: underline;
         }
 
+        /* Filters */
         .filters {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 60px;
+            gap: 12px;
+            margin-bottom: 44px;
             flex-wrap: wrap;
             position: sticky;
-            top: 20px;
+            top: 16px;
             z-index: 100;
         }
 
         .filter-btn {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
-            border: 1px solid #E2E8F0;
-            padding: 10px 28px;
+            border: 1px solid var(--border);
+            padding: 9px 22px;
             border-radius: 50px;
             cursor: pointer;
+            font-family: inherit;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
             transition: var(--transition);
-            color: #64748B;
+            color: var(--text-light);
         }
 
         .filter-btn:hover {
             transform: translateY(-2px);
-            background: white;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            background: #FFFFFF;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
         }
 
         .filter-btn.active {
             background: var(--primary);
-            color: white;
+            color: #FFFFFF;
             border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
         }
 
+        /* Gallery Grid */
         .grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-            max-width: 900px;
+            gap: 32px;
+            max-width: 860px;
             margin: 0 auto;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 20px;
-            }
-
-            .filters {
-                flex-wrap: nowrap;
-                gap: 8px;
-                margin-bottom: 40px;
-            }
-
-            .filter-btn {
-                padding: 8px 14px;
-                font-size: 13px;
-                white-space: nowrap;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            header h1 {
-                font-size: 22px;
-            }
         }
 
         .card {
             background: var(--card-bg);
             border-radius: var(--radius);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.05);
             overflow: hidden;
             transition: var(--transition);
             cursor: pointer;
@@ -157,9 +146,13 @@
         }
 
         .card:hover {
-            transform: translateY(-12px) scale(1.02);
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
-            border-color: #E2E8F0;
+            transform: translateY(-6px);
+            box-shadow: 0 28px 56px rgba(15, 23, 42, 0.1);
+            border-color: var(--border);
+        }
+
+        .card.hidden {
+            display: none;
         }
 
         .card-img-wrapper {
@@ -167,30 +160,28 @@
             width: 100%;
             aspect-ratio: 1 / 1;
             overflow: hidden;
+            background: #F8FAFC;
         }
 
         .card-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .card:hover .card-img {
-            transform: scale(1.1);
+            transform: scale(1.06);
         }
 
         .card-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.05));
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 65%, rgba(0, 0, 0, 0.04));
         }
 
         .card-content {
-            padding: 35px;
+            padding: 26px 28px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
@@ -199,23 +190,23 @@
         .category-tag {
             display: inline-block;
             background: #F1F5F9;
-            padding: 6px 16px;
+            padding: 5px 14px;
             border-radius: 100px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
             color: var(--accent);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             align-self: flex-start;
         }
 
         .card-title {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 700;
-            margin: 0 0 15px 0;
-            line-height: 1.3;
-            color: #1E293B;
-            letter-spacing: -0.5px;
+            margin: 0 0 12px 0;
+            line-height: 1.35;
+            color: var(--text-heading);
+            letter-spacing: -0.4px;
         }
 
         .card-meta {
@@ -223,115 +214,606 @@
             justify-content: space-between;
             align-items: center;
             margin-top: auto;
-            padding-top: 25px;
+            padding-top: 18px;
             border-top: 1px solid #F1F5F9;
             color: #94A3B8;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 500;
         }
 
         .platform-badge {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .dot {
-            width: 10px;
-            height: 10px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            box-shadow: 0 0 10px transparent;
+        }
+
+        .dot.naver {
+            background: #2DB400;
+            box-shadow: 0 0 10px rgba(45, 180, 0, 0.4);
         }
 
         .dot.insta {
             background: #E4405F;
-            box-shadow: 0 0 12px rgba(228, 64, 95, 0.4);
+            box-shadow: 0 0 10px rgba(228, 64, 95, 0.4);
         }
 
         .view-more {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             color: var(--accent);
             font-weight: 700;
-            transition: 0.3s;
+            transition: 0.25s;
         }
 
         .card:hover .view-more {
+            gap: 8px;
+        }
+
+        /* Detail View */
+        .detail-container {
+            max-width: 920px;
+            margin: 0 auto 60px auto;
+            padding: 0 24px;
+        }
+
+        .detail-header {
+            padding: 32px 0 12px 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+            transform: translateX(-5px);
+        }
+
+        .proposal-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: 0 32px 80px rgba(15, 23, 42, 0.05);
+            padding: 44px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(59, 130, 246, 0.08);
+            color: var(--accent);
+            letter-spacing: 0.6px;
+        }
+
+        .proposal-title {
+            margin: 0 0 28px 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.35;
+            background: linear-gradient(135deg, #1E293B 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: keep-all;
+        }
+
+        .thumbnail-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .thumbnail {
+            width: 100%;
+            max-width: 280px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: var(--inner-radius);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.8s var(--transition);
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.03);
+        }
+
+        .action-btns {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 10px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: var(--transition);
         }
 
-        [data-category] {
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
         }
 
-        .hidden {
-            opacity: 0;
-            transform: scale(0.9);
-            pointer-events: none;
-            position: absolute;
-            visibility: hidden;
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(59, 130, 246, 0.25);
+        }
+
+        .btn-outline {
+            background: #FFFFFF;
+            color: var(--primary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .asset-links {
+            margin: 20px 0 32px 0;
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .asset-links a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        .grid-detail {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .detail-item {
+            background: #F8FAFC;
+            padding: 16px 20px;
+            border-radius: var(--inner-radius);
+            border: 1px solid #F1F5F9;
+            transition: var(--transition);
+        }
+
+        .detail-item:hover {
+            border-color: var(--accent);
+            background: #FFFFFF;
+        }
+
+        .label {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            display: block;
+        }
+
+        .value {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-heading);
+            letter-spacing: -0.3px;
+            word-break: keep-all;
+        }
+
+        .section-title {
+            margin: 38px 0 16px 0;
+            font-size: 20px;
+            color: var(--text-heading);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.4px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 2px;
+            background: #F1F5F9;
+        }
+
+        .mission-list {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .mission-list li {
+            margin-bottom: 8px;
+            padding: 12px 16px;
+            background: #F8FAFC;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: 0.25s;
+            line-height: 1.65;
+        }
+
+        .mission-list li:hover {
+            border-color: var(--accent);
+            background: #FFFFFF;
+            transform: translateX(4px);
+        }
+
+        .special-note {
+            background: #FFFBEB;
+            padding: 18px 22px;
+            border-radius: var(--inner-radius);
+            border: 1px solid #FEF3C7;
+            color: #92400E;
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .keywords-group {
+            margin-bottom: 24px;
+        }
+
+        .keywords-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .keyword-tag {
+            background: #F1F5F9;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            border: 1px solid var(--border);
+            transition: 0.25s;
+        }
+
+        .keyword-tag:hover {
+            background: #FFFFFF;
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .status-box {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 28px;
+            background: #FFFFFF;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container,
+            .detail-container {
+                padding: 0 16px;
+            }
+
+            .gallery-header {
+                padding: 28px 16px 20px 16px;
+            }
+
+            .gallery-header h1 {
+                font-size: 24px;
+            }
+
+            .filters {
+                flex-wrap: nowrap;
+                gap: 8px;
+                margin-bottom: 28px;
+            }
+
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card-content {
+                padding: 20px 22px;
+            }
+
+            .proposal-card {
+                padding: 24px 20px;
+                border-radius: 20px;
+            }
+
+            .proposal-title {
+                font-size: 21px;
+                margin-bottom: 22px;
+            }
+
+            .grid-detail,
+            .action-btns {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 18px;
+                margin: 28px 0 12px 0;
+            }
+
+            .mission-list li {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>라로에 홍보 기획</h1>
-        <p>REVU 총 2개 캠페인 제안서</p>
-        <p>집행 비용 계획은 <a href="https://docs.google.com/spreadsheets/d/16R9H5jLIXIUaz5bALjXImE8ki8Czhm-vPMl-8t9AQc8/edit?usp=sharing" target="_blank" rel="noopener noreferrer" style="font-weight: 700; color: var(--accent); text-decoration: underline;">'구글시트'</a>를 참고</p>
-    </header>
-    <div class="container">
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterData('all', this)">전체</button>
-            <button class="filter-btn" onclick="filterData('피드', this)">인스타 피드</button>
-            <button class="filter-btn" onclick="filterData('릴스', this)">인스타 릴스</button>
-        </div>
-        <div class="grid">
-            <a href="proposal_0.html" class="card" data-category="피드">
-                <div class="card-img-wrapper">
-                    <img src="fabric_softener.png" class="card-img" alt="라로에 프리미엄 섬유유연제 블랑향, 1L, 2개">
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card-content">
-                    <span class="category-tag">섬유유연제</span>
-                    <h3 class="card-title">인스타 피드</h3>
-                    <div class="card-meta">
-                        <div class="platform-badge"><span class="dot insta"></span>인스타</div>
-                        <span class="view-more">Details →</span>
-                    </div>
-                </div>
-            </a>
-            <a href="proposal_1.html" class="card" data-category="릴스">
-                <div class="card-img-wrapper">
-                    <img src="fabric_softener-new.jpeg" class="card-img" alt="라로에 프리미엄 섬유유연제 블랑향, 1L, 2개">
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card-content">
-                    <span class="category-tag">섬유유연제</span>
-                    <h3 class="card-title">인스타 릴스</h3>
-                    <div class="card-meta">
-                        <div class="platform-badge"><span class="dot insta"></span>인스타</div>
-                        <span class="view-more">Details →</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-    </div>
+    <div id="app"></div>
+
     <script>
-        function filterData(category, btn) {
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            const cards = document.querySelectorAll('.card');
-            cards.forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
+        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/16R9H5jLIXIUaz5bALjXImE8ki8Czhm-vPMl-8t9AQc8/edit?usp=sharing';
+        const BASE_TITLE = '라로에 - 캠페인 제안서 갤러리 (갱신일: 2026-12-01)';
+        let proposalsData = [];
+        let activeFilter = 'all';
+
+        function escapeHtml(text) {
+            return String(text ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function platformDotClass(platform) {
+            return platform === '네이버' ? 'naver' : 'insta';
+        }
+
+        function renderGallery() {
+            document.title = BASE_TITLE;
+            const types = [...new Set(proposalsData.map(p => p.campaign_metadata.campaign_type))];
+
+            const filterButtons = [
+                `<button class="filter-btn ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">전체</button>`,
+                ...types.map(type => {
+                    const item = proposalsData.find(p => p.campaign_metadata.campaign_type === type);
+                    const label = `${item.campaign_metadata.platform} ${type}`;
+                    return `<button class="filter-btn ${activeFilter === type ? 'active' : ''}" data-filter="${escapeHtml(type)}">${escapeHtml(label)}</button>`;
+                })
+            ].join('');
+
+            const cards = proposalsData.map((p, idx) => {
+                const meta = p.campaign_metadata;
+                const assets = p.product_assets;
+                const itemName = p.provision_details.item_name;
+                const hiddenClass = (activeFilter === 'all' || activeFilter === meta.campaign_type) ? '' : 'hidden';
+
+                return `
+                    <a href="#proposal=${idx}" class="card ${hiddenClass}" data-category="${escapeHtml(meta.campaign_type)}">
+                        <div class="card-img-wrapper">
+                            <img src="${escapeHtml(assets.url_thumbnail)}" class="card-img" alt="${escapeHtml(itemName)}">
+                            <div class="card-overlay"></div>
+                        </div>
+                        <div class="card-content">
+                            <span class="category-tag">${escapeHtml(meta.product_category)}</span>
+                            <h3 class="card-title">${escapeHtml(meta.platform)} ${escapeHtml(meta.campaign_type)}</h3>
+                            <div class="card-meta">
+                                <div class="platform-badge"><span class="dot ${platformDotClass(meta.platform)}"></span>${escapeHtml(meta.platform)}</div>
+                                <span class="view-more">Details →</span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            document.getElementById('app').innerHTML = `
+                <header class="gallery-header">
+                    <h1>라로에 홍보 기획</h1>
+                    <p>REVU 총 ${proposalsData.length}개 캠페인 제안서</p>
+                    <p>집행 비용 계획은 <a href="${SHEET_URL}" target="_blank" rel="noopener noreferrer" class="sheet-link">'구글시트'</a>를 참고</p>
+                </header>
+                <div class="container">
+                    <div class="filters">${filterButtons}</div>
+                    <div class="grid">${cards}</div>
+                </div>
+            `;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.card').forEach(card => {
+                        const match = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+                        card.classList.toggle('hidden', !match);
+                    });
+                });
             });
         }
+
+        function renderDetail(index) {
+            const p = proposalsData[index];
+            if (!p) {
+                location.hash = '';
+                return;
+            }
+
+            const meta = p.campaign_metadata;
+            const assets = p.product_assets;
+            const prov = p.provision_details;
+            const mission = p.campaign_mission;
+            const kw = p.keyword_strategy;
+            const notes = p.additional_notes || [];
+
+            document.title = `${meta.brand_name} - ${meta.product_category} - ${meta.platform} ${meta.campaign_type}`;
+
+            const renderListItems = items => items.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+            const renderKeywords = items => items.map(k => `<span class="keyword-tag">${escapeHtml(k)}</span>`).join('');
+
+            document.getElementById('app').innerHTML = `
+                <header class="detail-header">
+                    <div class="detail-container" style="margin-bottom: 0;">
+                        <a href="#" class="back-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5" />
+                                <path d="M12 19l-7-7 7-7" />
+                            </svg>
+                            모든 제안서 보기
+                        </a>
+                    </div>
+                </header>
+                <div class="detail-container">
+                    <div class="proposal-card">
+                        <div class="meta-tags">
+                            <span class="tag">${escapeHtml(meta.product_category)}</span>
+                            <span class="tag">${escapeHtml(meta.platform)}</span>
+                            <span class="tag">${escapeHtml(meta.campaign_type)}</span>
+                        </div>
+
+                        <h1 class="proposal-title">${escapeHtml(prov.item_name)}</h1>
+
+                        <div class="thumbnail-container">
+                            <img src="${escapeHtml(assets.url_thumbnail)}" alt="${escapeHtml(prov.item_name)}" class="thumbnail">
+                        </div>
+
+                        <div class="action-btns">
+                            <a href="${escapeHtml(assets.url_detail)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📄 제품 상세 정보 확인</a>
+                            <a href="${escapeHtml(assets.url_buy)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">🛍️ 구매 사이트로 이동</a>
+                        </div>
+
+                        <div class="asset-links">
+                            <a href="${escapeHtml(assets.url_thumbnail)}" target="_blank" rel="noopener noreferrer">url_thumbnail</a>
+                            <a href="${escapeHtml(assets.url_detail)}" target="_blank" rel="noopener noreferrer">url_detail</a>
+                            <a href="${escapeHtml(assets.url_buy)}" target="_blank" rel="noopener noreferrer">url_buy</a>
+                        </div>
+
+                        <div class="grid-detail">
+                            <div class="detail-item">
+                                <span class="label">Campaign Product</span>
+                                <div class="value">${escapeHtml(prov.item_name)}</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Channel Strategy</span>
+                                <div class="value">${escapeHtml(meta.platform)} / ${escapeHtml(meta.campaign_type)}</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Provision</span>
+                                <div class="value">${escapeHtml(prov.quantity)}</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Est. Value</span>
+                                <div class="value">${escapeHtml(prov.estimated_value)}</div>
+                            </div>
+                        </div>
+
+                        <h2 class="section-title">🚨 Special Instructions</h2>
+                        <div class="special-note">${escapeHtml(mission.special_instructions)}</div>
+
+                        <h2 class="section-title">📸 Visual Mission</h2>
+                        <ul class="mission-list">${renderListItems(mission.visual_requirements)}</ul>
+
+                        <h2 class="section-title">✍️ Content Narrative</h2>
+                        <ul class="mission-list">${renderListItems(mission.content_narrative)}</ul>
+
+                        <h2 class="section-title">🏷️ Keywords Strategy</h2>
+                        <div class="keywords-group">
+                            <span class="label">Essential Keywords</span>
+                            <div class="keywords-list">${renderKeywords(kw.essential_keywords)}</div>
+                        </div>
+                        <div class="keywords-group">
+                            <span class="label">Optional Keywords</span>
+                            <div class="keywords-list">${renderKeywords(kw.optional_keywords)}</div>
+                        </div>
+
+                        ${notes.length ? `
+                            <h2 class="section-title">📌 Additional Notes</h2>
+                            <ul class="mission-list">${renderListItems(notes)}</ul>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function handleRoute() {
+            const match = location.hash.match(/^#proposal=(\d+)$/);
+            if (match) {
+                renderDetail(Number(match[1]));
+            } else {
+                renderGallery();
+            }
+        }
+
+        async function init() {
+            try {
+                const res = await fetch('proposal.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                proposalsData = await res.json();
+                handleRoute();
+                window.addEventListener('hashchange', handleRoute);
+            } catch (err) {
+                document.getElementById('app').innerHTML = `
+                    <div class="status-box">
+                        <p><strong>proposal.json</strong>을 불러오지 못했습니다. (${escapeHtml(err.message)})</p>
+                        <p>로컬에서 직접 여는 경우 웹 서버(예: GitHub Pages 또는 <code>python3 -m http.server</code>)를 통해 열어주세요.</p>
+                    </div>
+                `;
+            }
+        }
+
+        init();
     </script>
 </body>
 
